@@ -1,20 +1,37 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from .database import Base, engine
-from .api import router
-from . import models  # loads the table classes
 from fastapi.responses import JSONResponse
+from .database import Base, engine, SessionLocal
+from . import models
+from .api import router
 from .guardrails import RuleError
+from .mcp_server import mcp, find_user
 
-Base.metadata.create_all(engine)  # creates missing tables
-app = FastAPI(title="Twiggy Genie")
+Base.metadata.create_all(engine)
+mcp_app = mcp.streamable_http_app()
 
-@app.get("/health")  # runs when someone visits /health
-def health():
-    return {"status": "ok"}
+@asynccontextmanager
+async def lifespan(app):  # starts MCP when the server starts
+    async with mcp.session_manager.run():
+        yield
 
+app = FastAPI(title="Twiggy Genie", lifespan=lifespan)
 
-app.include_router(router)
+@app.middleware("http")
+async def protect_mcp(request, call_next):  # no valid token, no MCP
+    if request.url.path.startswith("/mcp"):
+        with SessionLocal() as db:
+            if not find_user(db, request.headers.get("authorization", "")):
+                return JSONResponse({"error": "Invalid token"}, status_code=401)
+    return await call_next(request)
 
 @app.exception_handler(RuleError)
 def rule_error(request, error):
     return JSONResponse({"error": str(error)}, status_code=400)
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+app.include_router(router)
+app.mount("/", mcp_app)  # keep this last; it serves /mcp
