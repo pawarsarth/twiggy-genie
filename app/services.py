@@ -18,9 +18,14 @@ def dish_info(user, d, r):  # note: no restaurant description, ever
     return {"dish_id": d.id, "name": d.name, "restaurant_id": r.id,
             "restaurant": r.name, "price": d.price, "spice_level": d.spice_level,
             "rating": d.rating, "eta_minutes": d.prep_minutes + travel_minutes(user, r)}
+DESSERTS = ["gulab jamun", "rasmalai", "fruit custard", "chocolate brownie", "peanut chikki"]
 
 def search(db, user, query="", cuisine="", veg_only=False, max_price=None,
            min_rating=0, max_eta=None, min_spice=1, exclude_allergens=()):
+    dessert = "dessert" in f"{query} {cuisine}".lower()
+    if dessert:
+        query = cuisine = ""  # nothing else on this line
+
     rows = db.execute(
         select(Dish, Restaurant).join(Restaurant, Dish.restaurant_id == Restaurant.id)
         .where(Restaurant.city == user.city, Restaurant.is_open)
@@ -29,7 +34,8 @@ def search(db, user, query="", cuisine="", veg_only=False, max_price=None,
     for d, r in rows:
         info = dish_info(user, d, r)
         if (problem(user, d, exclude_allergens)
-                or query.lower() not in d.name.lower()
+                or (dessert and not any(n in d.name.lower() for n in DESSERTS))
+                or query.lower() not in f"{d.name} {r.name}".lower()
                 or cuisine.lower() not in r.cuisine.lower()
                 or (veg_only and d.veg_type != "veg")
                 or (max_price is not None and d.price > max_price)
@@ -38,7 +44,7 @@ def search(db, user, query="", cuisine="", veg_only=False, max_price=None,
             continue  # skip this dish
         results.append(info)
     results.sort(key=lambda x: (-x["rating"], x["eta_minutes"]))
-    return results[:10]
+    return results[:5]
 
 def get_menu(db, user, restaurant_id):
     r = db.get(Restaurant, restaurant_id)

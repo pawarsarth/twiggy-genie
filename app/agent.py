@@ -112,7 +112,10 @@ async def chat_stream(uid, prompt, token, text):
         HISTORY[uid] = messages[starts[-4:][0]:]  # keep the last 4 turns
         yield event("reply", reply)
     except Exception as error:
+        while hasattr(error, "exceptions"):  # unwrap grouped errors
+            error = error.exceptions[0]
         yield event("error", str(error))
+        
     with SessionLocal() as db:
         yield event("cart", services.view_cart(db, db.get(User, uid)))
     yield event("done", usage)

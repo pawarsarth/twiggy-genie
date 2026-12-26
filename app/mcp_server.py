@@ -63,7 +63,7 @@ def search_restaurants(ctx: Context, query: str = "", cuisine: str = "",
         veg_only: bool = False, max_price: int | None = None, min_rating: float = 0,
         max_eta: int | None = None, min_spice: int = 1,
         exclude_allergens: list[str] = []) -> list[DishInfo]:
-    """Find safe dishes from open restaurants. query matches dish names. Use min_spice=3 for spicy."""
+    """Find safe dishes. query matches a dish or restaurant name. Use min_spice=3 for spicy."""
     return run(ctx, services.search, query, cuisine, veg_only, max_price,
                min_rating, max_eta, min_spice, exclude_allergens)
 
