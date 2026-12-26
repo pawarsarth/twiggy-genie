@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+body { font-family: sans-serif; background: #f5f5f5; color: #222; margin: 0; padding: 16px; }
+main { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.card { background: white; padding: 16px; border-radius: 10px; }
+section { flex: 3; min-width: 280px; }
+aside { flex: 1; min-width: 220px; }
+.login { max-width: 360px; margin: auto; }
+input, select, button { padding: 10px; margin: 4px 0; width: 100%; }
+button { background: #e8590c; color: white; border: 0; border-radius: 6px; }
+.you, .genie, .tool { padding: 8px; border-radius: 8px; margin: 6px 0; white-space: pre-wrap; }
+.you { background: #ffe8d9; }
+.genie { background: #eee; }
+.tool { font-size: 12px; color: #666; overflow-wrap: anywhere; }
