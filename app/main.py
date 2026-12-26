@@ -6,6 +6,9 @@ from . import models
 from .api import router
 from .guardrails import RuleError
 from .mcp_server import mcp, find_user
+from fastapi.middleware.cors import CORSMiddleware
+from .agent import router as agent_router
+
 
 Base.metadata.create_all(engine)
 mcp_app = mcp.streamable_http_app()
@@ -34,4 +37,9 @@ def health():
     return {"status": "ok"}
 
 app.include_router(router)
+
+app.add_middleware(CORSMiddleware, allow_origins=["*"],
+                   allow_methods=["*"], allow_headers=["*"])
+app.include_router(agent_router)
+
 app.mount("/", mcp_app)  # keep this last; it serves /mcp
