@@ -134,8 +134,25 @@ Ran 28 of the 40 sample intents end to end with `python evals.py`.
 - The web app sets the profile at sign-up; editing it is available through the API only.
 - Preference memory and pushed live order tracking are not built.
 
-## AI use
+Copy `.env.example` to `.env` and fill in your values.
 
-I built this with Claude as a guide, and it wrote most of the code. I set it up, ran it, tested it and deployed it.
+## Feature status
+| Feature | Status |
+|---|---|
+| M1 Auth and profile | Done (profile editing is API only) |
+| M2 Commerce API | Done |
+| M3 MCP server | Done, tested with MCP Inspector |
+| M4 Genie agent | Done; dish swapping not tested |
+| M5 Guardrails | Done; allergens mentioned only in chat depend on the model passing them to the tool |
+| M6 Evals | Done, 28 intents |
+| G1 Streaming and tool trace | Partial: tool steps stream, reply text does not |
+| G2 Preference memory, G3 Live tracking | Not built |
 
-One problem I hit: Windows blocked a file in the `psycopg` database driver, so I switched to `pg8000`, which is pure Python.
+## AI usage log
+| Area | AI (Claude) | Me |
+|---|---|---|
+| Planning | Proposed architecture and tasks | Chose the stack |
+| Code | Wrote most of it | Added it to the project and ran it |
+| Debugging | Suggested fixes (database driver, rate limits, dessert search) | Reproduced errors and applied fixes |
+| Testing and deployment | Gave test cases and steps | Tested and deployed |
+| Docs | Drafted README and architecture | Reviewed them |
