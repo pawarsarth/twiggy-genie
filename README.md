@@ -9,6 +9,17 @@ Food ordering by chat: a commerce API, a remote MCP server and a web agent that 
 
 The backend runs on a free server. If it has been idle, the first request can take about a minute.
 
+## Demo login
+ 
+| Field | Value |
+|---|---|
+| Email | `demo@twiggy.test` |
+| Password | `TwiggyDemo123` |
+ 
+Profile: vegetarian, peanut allergy, Bengaluru, budget ₹500. On the web app, enter the email and password and click **Log in**.
+ 
+This account is public, so others may see or change its cart. For a private test, sign up with your own dummy account
+
 ## Architecture
 
 ```
