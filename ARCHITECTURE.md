@@ -1,22 +1,5 @@
 # Architecture
-flowchart LR
-    U[User] --> W[Next.js web app<br/>Vercel]
-    W -->|REST and SSE| A
-    C[MCP clients<br/>e.g. Inspector] -->|Bearer token| M
 
-    subgraph R[FastAPI service on Render]
-        A[REST API and /chat]
-        G[Genie agent]
-        M[MCP server /mcp]
-        S[services.py and guardrails.py]
-        A --> G
-        A --> S
-        G -->|MCP over HTTP| M
-        M --> S
-    end
-
-    G --> L[Groq LLM]
-    S --> D[(Neon Postgres)]
 ## Overview
 
 ```mermaid
