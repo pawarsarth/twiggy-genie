@@ -35,6 +35,34 @@ services.py + guardrails.py -> Postgres (Neon)
 
 **Stack:** FastAPI, SQLAlchemy, pg8000, MCP Python SDK, Groq, Next.js.
 
+## API endpoints
+
+Base URL: `https://twiggy-genie-wt78.onrender.com`
+
+Endpoints marked "Yes" need the header `Authorization: Bearer <token>`.
+
+| Method | Endpoint | Purpose | Token |
+|---|---|---|---|
+| GET | `/health` | Health check | No |
+| POST | `/api/signup` | Create an account | No |
+| POST | `/api/login` | Log in and get a token | No |
+| POST | `/api/eval/token` | Create a test user and token | No |
+| GET | `/api/profile` | View profile | Yes |
+| PUT | `/api/profile` | Update profile | Yes |
+| GET | `/api/search` | Search dishes with filters | Yes |
+| GET | `/api/restaurants/{restaurant_id}/menu` | Safe dishes at a restaurant | Yes |
+| GET | `/api/cart` | View cart | Yes |
+| POST | `/api/cart?dish_id=D0001&quantity=1` | Add or remove items | Yes |
+| POST | `/api/orders/preview` | Get total and confirmation id | Yes |
+| POST | `/api/orders?confirmation_id=...` | Place order | Yes |
+| GET | `/api/orders/{order_id}` | Track order | Yes |
+| POST | `/api/orders/{order_id}/cancel` | Cancel order | Yes |
+| POST | `/chat` | Chat with Genie (streamed) | Yes |
+| POST | `/mcp` | MCP server (Streamable HTTP) | Yes |
+
+Interactive docs: `/docs`
+
+
 ## Get a test token
 
 `POST /api/eval/token`
